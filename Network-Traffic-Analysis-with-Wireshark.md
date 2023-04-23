@@ -63,7 +63,8 @@
 > 3. Mail services
 > 4. Directory services
 >
-# [What Is Wireshark and How Is It Used?](https://www.comptia.org/content/articles/what-is-wireshark-and-how-to-use-it
+# [What Is Wireshark and How Is It Used?](https://www.comptia.org/content/articles/what-is-wireshark-and-how-to-use-it)
+>
 > Wireshark helps capture network packers and display them at a granular level. 
 > Broken down packets can be used for real-time or offline analysis
 > Functions:
