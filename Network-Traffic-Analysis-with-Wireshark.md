@@ -34,10 +34,42 @@
 > * The data in the transport layer is known as segments
 > * Responsible for end to end delivery of a complete message
 > * Provides successful data transmission acknowledgement and re-transmits if an error is found
-> * **Sender side**: 
-> * **Receiver side**
+> * **Sender side**: Received the formatted data from the upper layers. Performs segementation, flow & error control to ensure proper data 
+> transmission. Adds source and destination ports in the header and forwards the segmented data to the network layer.
+> * **Receiver side**: Reads the port number from the header and forwards the data to the respective application. Performs sequencing and reassembling of the segmented data
+> * Functions:
+> 1. Segmentation and reassembly: Accepts a message from the session layer. It breaks the message into smaller units. Each unit has a header associated with it. Once the message is a the destination, it reassembles the message.
+> 2. Service point addressing: The message includes the address (service point address or port address) which ensures the message is delivered to the correct process.
+>
 > ## Layer 5: Session Layer
-> ## Layer 6: Presentation Layer
+> * Responsible for establishing, maintaining, authenticating and securing a connection
+> * Functions
+> 1. Session establishiment, maintenance & termination: Allows 2 processes to establish, use and terminate a connection.
+> 2. Synchroniztion: Add checkpoints which serve as synchronization points to ensure that messages are not cut prematurely and data loss is avoided.
+>
+> ## Layer 6: Presentation Layer (also called Translation Layer)
+> *  Data is extracted here and manipulated as per the required format to transmit over the network.
+> * Functions
+> 1. Translation: For example, ASCII to EBCDIC.
+> 2. Encryption/Decryption: Using a key value, the data is encrypted and decrypted into another form or code. Encrypted data is know as 
+> ciphertext while decrypted data is known as plain text. 
+> 
 > ## Layer 7: Application Layer
-
-# [What Is Wireshark and How Is It Used?](https://www.comptia.org/content/articles/what-is-wireshark-and-how-to-use-it)
+> * Implemented by the network applications
+> * Serves as a window for the application services to access the network and display the received information to the user. 
+> * Function
+> 1. Network Virtual Terminal
+> 2. File transfer access and management
+> 3. Mail services
+> 4. Directory services
+>
+# [What Is Wireshark and How Is It Used?](https://www.comptia.org/content/articles/what-is-wireshark-and-how-to-use-it
+> Wireshark helps capture network packers and display them at a granular level. 
+> Broken down packets can be used for real-time or offline analysis
+> Functions:
+> * Packet capture: Listen to a network connection in real time and then grabs entire streams of traffic at a time.
+> * Filtering: Slice and dice packets of random data using filters in order to obtain ust the information needed.
+> * Visualization: Dive right. into the middle of a network packt and in turn visualize entire conversations and network streams.
+> Uses:
+> * Troubleshoot networks that have performance issues
+> * Track connections and view the contents of suspect network transactions
