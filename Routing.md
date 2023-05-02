@@ -63,9 +63,33 @@
     - If the header information matches the port forwarding rule, the application rewrites the IP address and/or port to the header 
     - Application send a packet/segment to another network interface according to the port forwarding rules.
 
+- Promiscous mode
+  - Network adapter allows all received traffic to pass.
+  - Makes it possible to a physical network adapter to have multiple MAC addresses. This allows all traffic to pass through the physical 
+    network adapter of host machine. All traffic will reach the virtual network adapter of a VM which has it's own MAC address represented on 
+    the host adapter. 
+  - Since most wireless adapters don't support promiscuous mode, it works as follows in VirtualBox:
+    - VirtualBox replaces the appropriate MAC addresses in the headers of the Ethernet frames
+    - The MAC address of the host Wi-Fi adapter is used to deliver traffic to the virtual network adapter of the VM
+  - The three options of using this mode are:
+    - Deny: Only traffic for the intended VM can reach the virtual network adapter
+    - Allow VMs: Only to/from traffic from other VMs can reach the intended VM's virtual network adapter
+    - Allow All: No restrictions. 
+
+# Assignment Questions / Answers
 
 - Which network mode in VirtualBox can be used to emulate unplugging the Ethernet cable from the network?
+  - Not attached. 
+
 - Which network mode would be best if you wanted to run a server on a VM that could be fully accessible from your physical local area 
    network?
+  - Bridged Adapter
+
 - What are the three options of promiscuous mode and what does each do?
+  - Deny: Any traffic not for the virtual network adapter is hidden from the VM
+  - Allow VMs: All traffic is hidden except traffic to and from other VMs
+  - Allow All: No restrictions
+
 - What is Port Forwarding?
+  - This is the processing of intercepting traffic addressed to the appropriate IP address and port in addition to redirecting that traffic 
+     to a different IP address and/or port.
