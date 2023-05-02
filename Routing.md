@@ -1,5 +1,32 @@
 # [VirtualBox Network Settings Guide](https://www.nakivo.com/blog/virtualbox-network-setting-guide/)
 
+> Each VM can use upto 8 virtual network adapters. Four can be configured via GUI. All eight can be configured via command line utility (VBoxManage)
+
+## Network Modes
+
+- Not attached:
+  - Network adapter is installed but network connection is missing. Used to emulate unplugging ethernet cable.
+  - Switching to another network mode disables Not Attached mode.
+
+- NAT
+  - VM default adapter.
+  - External networks (eg internet) are accessible from a guest OS
+  - Other machines can't access guest OS even devices inthe same NAT Network.
+  - IP address can't be changed. Multiple VMs will share the same IP adress within their own network.
+  - Command: VBoxManage modifyvm VM_name –nic1 nat
+    - VM_name =>  virtual machine
+    - nic1    =>  virtual network adapter
+    - nat     =>  name if the virtualbox network mode
+
+- NAT Network
+  - Devices communicate with other devices in the network, can access external networks (i.e. internet)
+  - Devices on external network or from the physical network connected to the host cannot reach machines in the NAT Network.
+  - IP address of the gateway can not be changed.
+  - Range of IP addresses issued by DHCP cannot be changed.
+  - Command: VBoxManage natnetwork add –netname natnet1 –network “192.168.22.0/24” –enable
+    - natnet1           => NAT network name
+    - “192.168.22.0/24” => address of NAT network
+
 - Which network mode in VirtualBox can be used to emulate unplugging the Ethernet cable from the network?
 - Which network mode would be best if you wanted to run a server on a VM that could be fully accessible from your physical local area 
    network?
