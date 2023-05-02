@@ -48,6 +48,22 @@
     - VDE (Virtual Distributed Ethernet) Networking: Devices can connected to a virtual distributed switc on Linux or FreeBSD. VirtualBox 
       will need to be complied from sources since the standard packages don't include this feature.
 
+- Comparison of VirtualBox Network Modes
+
+![](https://github.com/OddGarden/Networking-Reading_Notes/blob/main/Screenshot%202023-05-02%20at%203.39.46%20PM.png?raw=true)
+
+- Port Forwarding
+  - This is the processing of intercepting traffic addressed to the appropriate IP address and port in addition to redirecting that traffic 
+     to a different IP address and/or port.
+  - After configuring port forwarding rules, services can be accessed externally by connecting to the router's (hosts's) external IP adress 
+    and specified port.
+  - How does port forwarding work: 
+    - Packets intercepted by application on router
+    - Application reads the destination IP address and port number located in the header
+    - If the header information matches the port forwarding rule, the application rewrites the IP address and/or port to the header 
+    - Application send a packet/segment to another network interface according to the port forwarding rules.
+
+
 - Which network mode in VirtualBox can be used to emulate unplugging the Ethernet cable from the network?
 - Which network mode would be best if you wanted to run a server on a VM that could be fully accessible from your physical local area 
    network?
