@@ -23,9 +23,30 @@
   - Devices on external network or from the physical network connected to the host cannot reach machines in the NAT Network.
   - IP address of the gateway can not be changed.
   - Range of IP addresses issued by DHCP cannot be changed.
+  - Port forwarding can be configured which would allow access from the host machine and other hosts on the same physical network
   - Command: VBoxManage natnetwork add –netname natnet1 –network “192.168.22.0/24” –enable
     - natnet1           => NAT network name
     - “192.168.22.0/24” => address of NAT network
+
+- Bridged Adapter
+  - Connects the virtual adapter of a VM to the physical network where a physical network adapter of the VirtualBox host machine is connected
+  - Network packers are sent and received directly from/to the virtual network adapter without additional routing
+  - The VM can be accessed from the host machine and other hosts connected to the physical network
+  - The default gateway the same between guest and host machines
+
+- Internal Network
+  - Devices are connected to an isolated virtual network
+  - Devices can only communicate with other devices in the isolated network
+
+- Host-only Adapter
+  - Devices can communicate with other devices in the host-only network adn with the host machine. 
+  - The host machine can access all devices connected to the host-only network.
+
+- Generic Adapter
+  - Allows sharing the generic network interface using 2 sub-modes:
+    - UDP Tunnel: Devices that run on different hosts can communicated transparently by using an exising network infrastructure
+    - VDE (Virtual Distributed Ethernet) Networking: Devices can connected to a virtual distributed switc on Linux or FreeBSD. VirtualBox 
+      will need to be complied from sources since the standard packages don't include this feature.
 
 - Which network mode in VirtualBox can be used to emulate unplugging the Ethernet cable from the network?
 - Which network mode would be best if you wanted to run a server on a VM that could be fully accessible from your physical local area 
