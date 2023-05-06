@@ -15,5 +15,8 @@
     - Remote VPNs allow flexibility and similar access to resources as if a client is plugged in to the main location with an ethernet cable.
   - Intranet-based Site-to-Site
     - Connects 1+ LANs to form a WAN.
-    - Useful connection where there is a need to combine resources from different 
+    - Useful connection where there is a need to combine resources from different offices securely.
+  - Extranet-based Site-to-Site
+    - Used by 2 (or more) companies that want to share certian resources but keep other private.
+    - Each entity connects the the VPN and chooses what they want to make available to other companies
 
