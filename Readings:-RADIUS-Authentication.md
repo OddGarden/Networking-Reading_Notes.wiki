@@ -14,9 +14,23 @@
     - The idea is to access only the data needed to sucessfully complete the job description.
 
   - Accounting: 
-    - Captures the actions performed while accessing the network
+    - Captures the actions performed while accessing the network.
+    - Monitor the events performed by a user such as how long the user has access to the network.
+
+- AAA implementation types:
+  - Local database:
+    - Use the local running configuration of the router or switch to implement AAA.
+    - Create a list of users for authentication then provide privilege levels for authorization.
+
+  - ACS server
+    - Use an external ACS server where AAA configuration is required for the router and ACS server
+    - Configure user and separate method list for authentication, authorization and accounting.
+    - The client or Network Access Server (NAS) sents authentication request to ACS server. The ACS server makes the decision on user access 
+      based on their credentials.
   
 - What should the administrator do if the ACS server fails to authenticate a user during AAA implementation?
+  - Adminstrators should configure the ACS sever to use local database as a backup incase of failure.
+
 - What is the role of the NAS in the AAA implementation using an ACS server? Use a diagram.
 
 # [RADIUS Concepts](https://archive.is/27Y19)
