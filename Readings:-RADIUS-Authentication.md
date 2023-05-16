@@ -33,6 +33,8 @@
 
 - What is the role of the NAS in the AAA implementation using an ACS server? Use a diagram.
 
+![](https://github.com/OddGarden/Networking-Reading_Notes/blob/main/Screenshot%202023-05-16%20at%205.26.39%20PM.png)
+
 # [RADIUS Concepts](https://archive.is/27Y19)
 
 - What are the benefits of using RADIUS for authentication and authorization?
