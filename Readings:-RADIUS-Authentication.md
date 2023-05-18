@@ -38,5 +38,36 @@
 # [RADIUS Concepts](https://archive.is/27Y19)
 
 - What are the benefits of using RADIUS for authentication and authorization?
+  - User profiles are maintained in a central database that all remote servers can share
+  - A central access point allows for better security and enable easily policy application at this access point
+  - A central database also means easy tracking
+
+
 - What is RADIUS and what does it stand for?
+  - RADIUS: Remote Authentication Dial-In User Service
+  - It is a client-server protocol and software that allows remote access servers to communicate with central servers to authenticate dial-in 
+    users and authorize their access to the requested system or service. 
+
 - Research: What encryption algorithms does RADIUS use?
+  - Password Authentication Protocol (PAP)
+    - RADIUS client forwards remote user’s user id + password to the RADIUS authentication server
+    - If credentials pass. RADIUS client enables remote user to connect to the network
+  - Challenge Handshake Authentication Protocol (CHAP)
+    - This is a 3-way handshake
+    - CHAP relies on client-server using an encrypted shared secret
+    - CHAP encrypts authentication exchanges, making it more secure. 
+    - CHAP can also be configured to do repeated mid-session authentications.
+
+- How does RADIUS work?
+  - Remote users connect to network through NAS.
+  - NAS queries authentication server to confirm authentication, authorization and configuration information for the user
+  - The client is the NAS system and the authentication server is the RADIUS server
+  - Types of remote user access authentication servers can include:
+    - Dial-In servers: mediate access to corporate or ISP networks through modem pools
+    - Virtual private Network servers: accepts requests from remote users to setup connections to a private network
+    - Wireless access point: Accepts wireless clients to connect to the network
+    - Manages network access switches: implements 802.1x authenticated access protocol to mediate access to networks by remote users
+
+## Things I want to know more about:
+What is 802.1x authentication?
+
