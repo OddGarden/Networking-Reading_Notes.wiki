@@ -42,5 +42,9 @@
      - Full visibility incl. congestion situations
 
 - What types of network devices can support network traffic mirroring?
+  - Switches: some have port mirroring embedded
 - How can network traffic mirroring be used for network security?
+  - At optimum configuration, packets are copied from source port and sent to a destination port where an analysis device is able to monitor 
+    and analyze the traffice
 - Are there any legal or ethical considerations when using network traffic mirroring?
+  - There is no way to differentiate packets on the network. It leaves the question, how to handle data that does not need to be visible.
