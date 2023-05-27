@@ -119,4 +119,81 @@
     - TACACS+: Terminal Access Controller Access Control System Plus  
       - It separates the authentication and authorization profiles into two. 
       - It utilizes connection-based TCP
-  
+- Single Sign-On (SSO)
+  - A user logs into the domain, the domain controller issues them an access token.
+  - The access token contains a list of all the resources a user has access to. 
+  - Everytime a user accesses a resource, the token is verified behind the scenes.
+- LDAP: Lightweight Directory Access Protocol
+  - A database designed to centralize data management regarding network subjects and objects. 
+  - Contains a hierachy that includes users, groups, systems, servers, client workstations etc
+  - Used by many applications that require access tot hat information. 
+- Kerberos
+  - A security system that establishes a user's identity when they first logon to a system that running Kerberos. 
+  - Upon sucessful login, Kerberos will issue a ticket that will auto refresh as long as a user is logged in. 
+  - The ticket refresh process means all systems in a Kerberos domain must have synchoronized clocks. 
+- Local Authenticaton
+  - A user's location username/password are verified with the local user database called Security Accounts Manager (SAM)
+- 802.1x
+  - A framework for centralized port-based authentication. 
+  - It can be applied to both wireless and wired networks
+  - It uses three components:
+    - supplicant: user (or device) requesting access
+    - authenticator: device through which supplicatnt is attempting to access the network
+      - This can be a variety of network access devices: remote servers, switches, wireless access points
+    - authentication server: the centralized device that performs the authentication
+      - This can be performed by RADIUS or TACACS+
+  - Authenticator requests credentials from supplicant. Authenticator relays credentials to authenticaion server. Authentication server will 
+    respond to authenticator. If successfully verified, authenticator will open port for the supplicant to access the network.
+- Extensible Authentication Protocal (EAP)
+  - Framework that enhances 802.1x framework
+  - desribes a basic set of actions that will take place 
+- Protected Extensible Authentication Protocol (PEAP)
+  - Encapsulates EAP within an encrypted transport layer security (TLS) tunnel.
+  - Requires only a server side PKI certificate to create a secure TLS tunnel to protect user authentication
+- EAP-FAST
+  - Works in two stages:
+    - stage 1: TLS tunnel is established using a pre-shared key called Protected Authentication Credential (PAC)
+    - stage 2: A series of TLV (type/length/value) encoded data is used to carry a user authentication
+- EAP-TLS
+  - Is the most secure method but also the most difficult to configure and maintain
+  - A certicate must be installed on the authentication server and the client. 
+  - A pair of keys on the authentication server and the client each need to be generated, signed using a PKI and installed on the devices.
+    - On the station side, the keys can be issued for the machine itself and/or the user. 
+  - To successfully authentication , the station and authentication server exhange certificates and identify each other. 
+  - After authentication is complete and successful, random session keys are created for encryption
+- Preshare key
+  - Is the most labor intensive
+  - requires all devices share the same key and the AP 
+  - the keys need to be be changed frequently in order to provide adequate security
+
+# Security Risk Assessments
+- Threat Assessment
+  - Performed prior to a vulnerability or pentest
+  - Identifies that types of risks that are of concern
+  - Identification is enhanced by using threat feeds
+  - The feeds provide alerts as quickly as possible about new threats that have occured. 
+  - The feeds contain: suspicious domains, lists of known malware hashes, IP addresses associated with maliciuos activity
+- Vulnerability Assessment
+  - A vulnerability scan will probe for security weakness
+  - A security polidy will address they they and frquency of vulnerability scans
+- Penetration Testing
+  - Designed to simulate an attack on a system, network or application
+  - It attempts to exploit vulnerabilities rather than just identify them
+  - Strategies for pentesting:
+    - Blind test: Testing team is provided with limited knowledge of the network systems and devices and relies on publicly available info. 
+      Security team is aware of an incoming attack. 
+    - Double-Blind test: Testing team using limited knowlege on the network and security team is unaware of an incoming attack. 
+    - Target Test: Both the testing team and the security team are provided maximum knowledge of the network systems and the type of test that 
+      will occur. 
+
+# Business Risk Assessments
+- Process Assessment
+  - is an examination of all processes, policies and procedures that govern the way we do things
+  - the goal is continuos improvement
+- Vendor Assessment
+  - A careful review of all vendor relationships asking the following questions:
+    - Are SLAs as roubust as they should be and do they focus on security requirements?
+    - Are we too reliant on a single vendor for critical supplies and services? if ther a single point of failure in the supply chain?
+    - Does the access required indicate the need for additional agreements such as inter-connection agreement?
+
+# 
