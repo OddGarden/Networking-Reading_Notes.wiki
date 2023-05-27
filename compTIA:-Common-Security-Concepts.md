@@ -41,3 +41,53 @@
   - Occurs when a threat agent takes advantage os a vulnerability and uses it to advance an attack.
   - Most vulnerabilities can be identified and mitigated by using a network attack to take advantage of a vulnerability
 
+# Least Privilege
+- This is based on the concept that a user should only be given access to only the resources they need to perform their job.
+
+# Role-Based Access
+- Prescribes creating roles or sets of permission required for various jobs and assigning those permissions to security groups.
+- When a new employee is created, they are sompley placed in the security group and thus inherit all the required permissions
+
+# Zero Trust
+- Prescribes that when a resource is created, the default permission should be no access. 
+- When configuring ACLs on routers, all traffic should be blocked by default and only specific traffic allowed. 
+
+# Defense in Depth
+- The practice of using multiple layers of security between data/resources residence and possible attackers
+- Strategy options:
+  - Network Segmentation and Enforcement:
+    - Segmenenting the network in order to be able to control access from one segment to another.
+    - Segmentation can be done over several layers of the OSI model. 
+  - Screened Subnet (Demilitarized Zone)
+    - Created with two firewalls and a perimiter between them
+    - Traffic must be inspected at each firewall in order to enter the internal network. 
+  - Separation of Duties
+    - This concept specifies that any operation that is susceptible to fraud or abuse by employees should be broken into two tasks.
+    - These two tasks should then be assinged to different individuals
+
+- Network Access Control (NAC)
+  - A method of securing network hosts before they are allowed access to the network.
+  - Based on a device security settings, system updates and antimalware updates are completed before allowing access.
+  - Key components of NAC:
+    - Posture Assessment
+      - Devices are examined closely where the following items can be checked:
+        - Antimalware updates
+        - OS updates
+        - Windows Registry settings
+      - When the assessment is complete and is positive, admission is granted.
+      - If issued are found, permision may be denied and the user notified that action must be taken. The device can also be directed to a 
+        remidiation server that can install missing updates or quarantice the device if necessary. 
+    - Guest Network
+      - A device using a form of NAC is first placed in a guest network until posture assessment id completed
+      - Guest network will not allow access to the balance of the network to prevent the devise from introducing issues to the network. 
+    - Persistent vc Nonpersistent Agents
+      - Persistent agent 
+        - is intalled on a NAC client and starts when the OS loads. 
+        - Provides functionality that is not present in a nonpersistent agent suc as system-wide notifications/alerts and auto/manual 
+        remediation
+      - Nonpersistent agent 
+        - is used to access the device only during the onetime check-in at login. Usually this is through a captive portal.
+        - is removed when the authenitcation web page is closed
+        - is used to support the assessment of endpoints not owned by the organization 
+
+  
