@@ -22,6 +22,17 @@
 > 2. BGP Route Configuration:
 > - VPC custoemrs can customize BGP routing tables for connecting their VPC with their other infrastructure.
 ## What are examples of services that would live in the publicly-accessible part of the VPC? The privately-accessible part?
+> 1. Publicly-accessible services:
+> - public facing web servers
+> - load balancers
+> - public APIs
+> - public DNS servers
+> 2. Privately-accessible services:
+> - Applicaiton servers
+> - databases
+> - internal APIs
+> - processing servers
+> - internal DNS servers
 ## What are the trade-offs of using a VPC vs traditional infrastructure
 > - VPC offers allows customers to quickly provision or adjust resources. Traditional infrastructre can have limited scalability due to the hardware and reconfiguration needs.
 > - VPC offers additional security measures that traditional infrastructure such as data encrytption at rest adn in transit as well as the ability to create private subnets with restricted access
